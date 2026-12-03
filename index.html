@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learnify — online courses from expert instructors. Learn, practice, and grow your skills."
+    />
+    <meta
+      name="keywords"
+      content="Learnify, online courses, web development, design, programming, learning platform"
+    />
+    <meta name="author" content="Learnify" />
+    <meta name="theme-color" content="#6028F9" />
+    <meta property="og:title" content="Learnify — Upgrade Your Skills" />
+    <meta
+      property="og:description"
+      content="Take online courses from expert instructors and build a better future."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%236028F9'/><path d='M25 19.5L46 32L25 44.5V19.5Z' fill='%23FFFFFF'/></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <title>Learnify</title>
+  </head>
+  <body>
+    <div class="loader-wrap" id="loader">
+      <div class="loader-box">
+        <div class="loader-ring"></div>
+        <div class="loader-logo">
+          <i class="fa-solid fa-play"></i>
+        </div>
+      </div>
+      <div class="loader-title">Learnify</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="toastText"></span>
+    </div>
+
+    <div class="modal-overlay" id="cartModal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>Your Cart (<span id="modalCartCount">0</span>)</h3>
+          <button class="close-modal" id="closeCart">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="cart-list" id="cartItems">
+          <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-foot">
+          <div class="cart-total">
+            <span>Total:</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <button class="primary-btn full-btn" id="checkoutBtn">
+            Checkout Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="signinModal">
+      <div class="modal-box small-modal">
+        <div class="modal-head">
+          <h3>Sign In to Learnify</h3>
+          <button class="close-modal" id="closeSignin">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <form class="signin-form" id="signinForm">
+          <input type="email" placeholder="Email address" required />
+          <input type="password" placeholder="Password" required />
+          <button type="submit" class="primary-btn full-btn">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <header id="home">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-play"></i>
+        </div>
+        <h1>Learnify</h1>
+      </div>
+      <div class="a-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#instructors" class="nav-link">Instructors</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="icon">
+        <div class="search" id="headerSearchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="shop" id="cartBtn">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </div>
+        <button id="signin">Sign In</button>
+      </div>
+    </header>
+
+    <section class="section1">
+      <div class="left reveal">
+        <div class="rocket-div">
+          <h5>🚀 Learn . Practice . Grow</h5>
+        </div>
+        <h1 class="up-size">
+          Upgrade Your Skills <br />
+          With <span class="learnify-color">Learnify</span>
+        </h1>
+        <h4 class="take">
+          Take online courses from expert instructors <br />and build a better
+          future.
+        </h4>
+        <div class="input-div">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search for courses..." id="input" />
+          <button class="search-btn" id="heroSearchBtn">Search</button>
+        </div>
+        <div class="reyting-big-div">
+          <div class="student-div">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div class="student-text">
+              <h2>250K+</h2>
+              <h5>Students</h5>
+            </div>
+          </div>
+          <div class="play-div">
+            <i class="fa-solid fa-play"></i>
+            <div class="play-text-div">
+              <h2>150+</h2>
+              <h5>Courses</h5>
+            </div>
+          </div>
+          <div class="reyting-div">
+            <i class="fa-solid fa-star"></i>
+            <div class="reyting-text">
+              <h2>4.8</h2>
+              <h5>Rating</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right reveal">
+        <img src="img/student.png" alt="" class="hero-img" />
+      </div>
+    </section>
+
+    <section class="section-block" id="categories">
+      <div class="section-top reveal">
+        <div>
+          <h2 class="sec-title">
+            Explore Categories<span class="dot">.</span>
+          </h2>
+          <p class="sec-sub">
+            Find the perfect course in your favorite category.
+          </p>
+        </div>
+        <button class="outline-pill-btn" id="viewAllCat">
+          View All <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card active reveal" data-cat="all">
+          <i class="fa-solid fa-code c-blue"></i>
+          <h4>Development</h4>
+          <span>120+ courses</span>
+        </div>
+        <div class="cat-card reveal" data-cat="design">
+          <i class="fa-solid fa-palette c-yellow"></i>
+          <h4>Design</h4>
+          <span>80+ courses</span>
+        </div>
+        <div class="cat-card reveal" data-cat="business">
+          <i class="fa-solid fa-chart-simple c-green"></i>
+          <h4>Business</h4>
+          <span>70+ courses</span>
+        </div>
+        <div class="cat-card reveal" data-cat="marketing">
+          <i class="fa-solid fa-bullhorn c-pink"></i>
+          <h4>Marketing</h4>
+          <span>60+ courses</span>
+        </div>
+        <div class="cat-card reveal" data-cat="photo">
+          <i class="fa-solid fa-camera c-purple"></i>
+          <h4>Photography</h4>
+          <span>50+ courses</span>
+        </div>
+        <div class="cat-card reveal" data-cat="lang">
+          <i class="fa-solid fa-globe c-cyan"></i>
+          <h4>Languages</h4>
+          <span>40+ courses</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="courses">
+      <div class="section-top reveal">
+        <div>
+          <h2 class="sec-title">Popular Courses<span class="dot">.</span></h2>
+          <p class="sec-sub">Most loved courses by our students.</p>
+        </div>
+        <div class="arrow-group">
+          <button class="circle-arrow" id="coursePrev">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="circle-arrow" id="courseNext">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <div class="courses-grid" id="coursesGrid">
+        <div
+          class="course-card reveal"
+          data-cat="dev"
+          data-title="Modern JavaScript From Zero to Hero"
+        >
+          <div class="course-thumb">
+            <span class="badge badge-purple">Best Seller</span>
+            <img src="img/image.png" alt="" class="course-img" />
+          </div>
+          <div class="course-body">
+            <h3>Modern JavaScript From Zero to Hero</h3>
+            <div class="course-meta">
+              <span class="star-line"
+                ><i class="fa-solid fa-star"></i> 4.9
+                <small>(45k students)</small></span
+              >
+              <span class="time-line"
+                ><i class="fa-regular fa-clock"></i> 12h 30m</span
+              >
+            </div>
+            <div class="course-bottom">
+              <div class="price-box">
+                <span class="price-now">$49</span>
+                <span class="price-old">$99</span>
+              </div>
+              <button
+                class="enroll-btn"
+                data-name="Modern JavaScript From Zero to Hero"
+                data-price="49"
+              >
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="course-card reveal"
+          data-cat="design"
+          data-title="Adobe Photoshop Complete Course"
+        >
+          <div class="course-thumb">
+            <span class="badge badge-green">Popular</span>
+            <img
+              src="img/Снимок экрана 2026-12-02 151950.png"
+              alt=""
+              class="course-img"
+            />
+          </div>
+          <div class="course-body">
+            <h3>Adobe Photoshop Complete Course</h3>
+            <div class="course-meta">
+              <span class="star-line"
+                ><i class="fa-solid fa-star"></i> 4.8
+                <small>(32k students)</small></span
+              >
+              <span class="time-line"
+                ><i class="fa-regular fa-clock"></i> 10h 20m</span
+              >
+            </div>
+            <div class="course-bottom">
+              <div class="price-box">
+                <span class="price-now">$39</span>
+                <span class="price-old">$79</span>
+              </div>
+              <button
+                class="enroll-btn"
+                data-name="Adobe Photoshop Complete Course"
+                data-price="39"
+              >
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="course-card reveal"
+          data-cat="dev"
+          data-title="React JS for Beginners"
+        >
+          <div class="course-thumb">
+            <img
+              src="img/Снимок экрана 2026-12-02 152048.png"
+              alt=""
+              class="course-img"
+            />
+          </div>
+          <div class="course-body">
+            <h3>React JS for Beginners</h3>
+            <div class="course-meta">
+              <span class="star-line"
+                ><i class="fa-solid fa-star"></i> 4.8
+                <small>(28k students)</small></span
+              >
+              <span class="time-line"
+                ><i class="fa-regular fa-clock"></i> 9h 50m</span
+              >
+            </div>
+            <div class="course-bottom">
+              <div class="price-box">
+                <span class="price-now">$39</span>
+                <span class="price-old">$79</span>
+              </div>
+              <button
+                class="enroll-btn"
+                data-name="React JS for Beginners"
+                data-price="39"
+              >
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="course-card reveal"
+          data-cat="dev"
+          data-title="Python Programming Full Course"
+        >
+          <div class="course-thumb">
+            <img src="img/image1.png" alt="" class="course-img" />
+          </div>
+          <div class="course-body">
+            <h3>Python Programming Full Course</h3>
+            <div class="course-meta">
+              <span class="star-line"
+                ><i class="fa-solid fa-star"></i> 4.9
+                <small>(40k students)</small></span
+              >
+              <span class="time-line"
+                ><i class="fa-regular fa-clock"></i> 14h 20m</span
+              >
+            </div>
+            <div class="course-bottom">
+              <div class="price-box">
+                <span class="price-now">$49</span>
+                <span class="price-old">$99</span>
+              </div>
+              <button
+                class="enroll-btn"
+                data-name="Python Programming Full Course"
+                data-price="49"
+              >
+                Enroll Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="instructors">
+      <div class="section-top reveal">
+        <div>
+          <h2 class="sec-title">Our Instructors<span class="dot">.</span></h2>
+          <p class="sec-sub">Learn from industry experts and professionals.</p>
+        </div>
+        <button class="outline-pill-btn" id="viewAllInst">
+          View All <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="inst-grid">
+        <div class="inst-card reveal">
+          <img src="img/pexels-daka-39977083.jpg" alt="" class="inst-avatar" />
+          <div>
+            <h4>Sarah Johnson</h4>
+            <p>Web Developer</p>
+            <span>252K+ students</span>
+          </div>
+        </div>
+        <div class="inst-card reveal">
+          <img
+            src="img/pexels-estoymhrb-7832476.jpg"
+            alt=""
+            class="inst-avatar"
+          />
+          <div>
+            <h4>David Kim</h4>
+            <p>Data Scientist</p>
+            <span>180K+ students</span>
+          </div>
+        </div>
+        <div class="inst-card reveal">
+          <img src="img/pexels-photo-774909.avif" alt="" class="inst-avatar" />
+          <div>
+            <h4>Michael Brown</h4>
+            <p>UI/UX Designer</p>
+            <span>120K+ students</span>
+          </div>
+        </div>
+        <div class="inst-card reveal">
+          <img src="img/pexels-photo-220453.avif" alt="" class="inst-avatar" />
+          <div>
+            <h4>Emily Davis</h4>
+            <p>Marketing Expert</p>
+            <span>140K+ students</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-grid" id="about">
+        <div class="video-box reveal">
+          <video
+            src="img/lesson.mp4"
+            class="course-video"
+            id="promoVideo"
+          ></video>
+          <button class="center-play" id="centerPlayBtn">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <div class="video-controls">
+            <button class="v-btn" id="smallPlayBtn">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <span class="v-time" id="videoTime">0:00 / 0:24</span>
+            <div class="v-bar" id="videoBar">
+              <div class="v-fill" id="videoFill"></div>
+            </div>
+            <button class="v-btn" id="muteBtn">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button class="v-btn" id="fullBtn">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="featured-info reveal">
+          <div class="f-rating">
+            <i class="fa-solid fa-star"></i> 4.9 <span>(45k reviews)</span>
+          </div>
+          <h2>Modern JavaScript From Zero to Hero</h2>
+          <p>
+            Master JavaScript with practical examples and build real-world
+            projects step by step.
+          </p>
+          <ul class="f-list">
+            <li><i class="fa-regular fa-circle-check"></i> Lifetime access</li>
+            <li>
+              <i class="fa-regular fa-circle-check"></i> Certificate of
+              completion
+            </li>
+            <li>
+              <i class="fa-regular fa-circle-check"></i> Access on any device
+            </li>
+          </ul>
+          <div class="f-actions">
+            <button
+              class="primary-btn"
+              id="featuredAddCart"
+              data-name="Modern JavaScript From Zero to Hero"
+              data-price="49"
+            >
+              Add to Cart
+            </button>
+            <button class="text-arrow-btn" id="viewDetailsBtn">
+              View Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-card reveal">
+          <h4>Your Learning Progress</h4>
+          <div class="ring-wrap">
+            <svg class="progress-ring" width="130" height="130">
+              <circle class="ring-bg" cx="65" cy="65" r="54"></circle>
+              <circle
+                class="ring-val"
+                id="ringCircle"
+                cx="65"
+                cy="65"
+                r="54"
+              ></circle>
+            </svg>
+            <span class="ring-text" id="ringText">100%</span>
+          </div>
+          <div class="p-row">
+            <span>Course Progress</span>
+            <strong id="progPercent">100%</strong>
+          </div>
+          <div class="linear-bar">
+            <div class="linear-fill" id="linearFill"></div>
+          </div>
+          <p class="lessons-count" id="lessonsText">
+            16 of 16 lessons completed
+          </p>
+          <button class="primary-btn full-btn" id="continueBtn">
+            Continue Learning <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="testimonials">
+      <div class="section-top reveal">
+        <div>
+          <h2 class="sec-title">
+            What Our Students Say<span class="dot">.</span>
+          </h2>
+          <p class="sec-sub">Real feedback from our amazing community.</p>
+        </div>
+        <div class="arrow-group">
+          <button class="circle-arrow" id="testPrev">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="circle-arrow" id="testNext">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="test-grid" id="testGrid">
+        <div class="test-card reveal">
+          <img src="img/pexels-daka-39977083.jpg" alt="" class="test-avatar" />
+          <div class="test-body">
+            <p>“High quality content and great support. Highly recommended!”</p>
+            <div class="test-foot">
+              <div>
+                <h5>Dilnoza Abdurova</h5>
+                <span>UI/UX Designer</span>
+              </div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-card reveal">
+          <img
+            src="img/pexels-estoymhrb-7832476.jpg"
+            alt=""
+            class="test-avatar"
+          />
+          <div class="test-body">
+            <p>“Finally, an online learning platform that really delivers!”</p>
+            <div class="test-foot">
+              <div>
+                <h5>Behzod Raxmatov</h5>
+                <span>Data Scientist</span>
+              </div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="test-card reveal">
+          <img src="img/pexels-photo-220453.avif" alt="" class="test-avatar" />
+          <div class="test-body">
+            <p>
+              “Learnify helped me switch to a better career. The courses are
+              amazing!”
+            </p>
+            <div class="test-foot">
+              <div>
+                <h5>Alice Karimov</h5>
+                <span>Front-end Developer</span>
+              </div>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner reveal">
+        <div class="cta-left">
+          <img src="img/rocket.png" alt="" class="cta-rocket" />
+          <div>
+            <h2>Start Your Learning Journey Today!</h2>
+            <p>Join 250,000+ students and get access to the best courses.</p>
+          </div>
+        </div>
+        <button class="cta-btn" id="getStartedBtn">
+          Get Started Free <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="footer-glow"></div>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <h1>Learnify</h1>
+          </div>
+          <p>
+            Learn today. Lead tomorrow. Build job-ready skills with world-class
+            mentors and real projects.
+          </p>
+          <form class="newsletter" id="newsletterForm">
+            <input
+              type="email"
+              placeholder="Enter your email for updates..."
+              required
+            />
+            <button type="submit">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#courses">Courses</a>
+          <a href="#instructors">Instructors</a>
+          <a href="#testimonials">Testimonials</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#contact" class="footer-action">Help Center</a>
+          <a href="#contact" class="footer-action">Terms of Service</a>
+          <a href="#contact" class="footer-action">Privacy Policy</a>
+          <a href="#contact" class="footer-action">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@learnify.uz"
+            ><i class="fa-regular fa-envelope"></i> hello@learnify.uz</a
+          >
+          <a href="tel:+998901234567"
+            ><i class="fa-solid fa-phone"></i> +998 90 123 45 67</a
+          >
+          <div class="socials">
+            <a href="#contact" class="social-link"
+              ><i class="fa-brands fa-telegram"></i
+            ></a>
+            <a href="#contact" class="social-link"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a href="#contact" class="social-link"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#contact" class="social-link"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Learnify. All rights reserved.</span>
+        <span>Learn • Practice • Grow ❤️</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
